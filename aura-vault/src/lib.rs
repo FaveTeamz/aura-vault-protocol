@@ -30,12 +30,14 @@
 //! [`VaultError::ZeroAmount`]: crate::VaultError::ZeroAmount
 #![no_std]
 
+mod batch;
 mod errors;
 mod fee;
 mod governance;
 mod interface;
 mod share_math;
 mod storage;
+mod strategy;
 
 pub use errors::VaultError;
 pub use storage::VaultState;
