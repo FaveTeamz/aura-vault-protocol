@@ -92,6 +92,8 @@ pub fn record_harvest(env: &Env, address: &Address, amount: i128) -> Result<(), 
     Ok(())
 }
 
+/// Rank by descending cumulative yield. Earlier registrations win ties,
+/// including when only some tied keepers fit within the limit.
 pub fn top(env: &Env, limit: u32) -> Vec<KeeperRecord> {
     let limit = core::cmp::min(limit, MAX_LEADERBOARD_LIMIT);
     let mut result: Vec<KeeperRecord> = Vec::new(env);
