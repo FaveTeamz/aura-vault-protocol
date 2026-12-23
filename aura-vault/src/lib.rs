@@ -3820,7 +3820,7 @@ impl AuraVault {
     /// Returns the status of a governance proposal as a human-readable string,
     /// or `None` if the proposal ID does not exist.
     ///
-    /// Possible values: `"Pending"`, `"Approved"`, `"Executed"`, `"Rejected"`.
+    /// Possible values: `"Pending"`, `"Approved"`, `"Executed"`, `"Cancelled"`, `"Rejected"`.
     ///
     /// Read-only view; no authorisation required.
     pub fn proposal_status(env: Env, proposal_id: u64) -> Option<soroban_sdk::String> {
@@ -3829,7 +3829,13 @@ impl AuraVault {
             ProposalStatus::Ready => soroban_sdk::String::from_str(&env, "Approved"),
             ProposalStatus::Executed => soroban_sdk::String::from_str(&env, "Executed"),
             ProposalStatus::Expired => soroban_sdk::String::from_str(&env, "Rejected"),
+            ProposalStatus::Cancelled => soroban_sdk::String::from_str(&env, "Cancelled"),
         })
+    }
+
+    /// Persist expiry once after the inclusive deadline.
+    pub fn expire_operation(env: Env, id: u64) -> Result<bool, VaultError> {
+        governance::expire_operation(&env, id)
     }
 
     /// Return all governance proposals that have not expired.
