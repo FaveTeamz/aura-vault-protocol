@@ -176,7 +176,7 @@ export default function MobileBottomNav() {
         mobile-navigation
       "
     >
-      <ul className="grid grid-cols-4 items-stretch">
+      <ul className="grid grid-cols-[0.82fr_0.95fr_1.3fr_1fr] items-stretch">
         {TABS.map((tab) => {
           const active = isTabActive(tab.href);
           const showTooltip = tooltipTabId === tab.id;
