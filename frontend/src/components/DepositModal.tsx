@@ -400,7 +400,7 @@ export function DepositModal({
             </>
           )}
 
-          {(txStatus === "error" || txStatus === "unknown" || txStatus === "delayed") && (
+          {["error", "rejected", "unknown", "delayed"].includes(txStatus) && (
             <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2">
               Close
             </button>

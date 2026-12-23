@@ -9,7 +9,7 @@ type Receipt = {
   result?: { txHash?: string };
 };
 
-type Phase = "idle" | "sending" | "submitted" | "delayed" | "success" | "error" | "unknown";
+type Phase = "idle" | "sending" | "submitted" | "delayed" | "success" | "error" | "rejected" | "unknown";
 
 const messages = {
   idle: "",
@@ -17,7 +17,8 @@ const messages = {
   submitted: "Submitted. Waiting for confirmation.",
   delayed: "Already submitted. Confirmation is delayed. Do not submit again.",
   success: "Transaction confirmed.",
-  error: "Transaction failed.",
+  error: "Transaction failed. The network confirmed the failure.",
+  rejected: "Submission rejected. The request could not be accepted.",
   unknown: "Submission status unknown. Check your history before taking further action.",
 };
 
@@ -45,6 +46,10 @@ export function useTransactionConfirmation(onConfirmed: (receipt: Receipt) => vo
 
   const accept = useCallback((value: Receipt, initial: boolean) => {
     const status = value.status?.toLowerCase();
+    if (value.result?.txHash?.startsWith("synthetic-")) {
+      setPhase("unknown");
+      return;
+    }
     setReceipt((previous) => ({
       ...previous, ...value,
       hash: value.result?.txHash ?? value.hash ?? previous.hash,
@@ -55,7 +60,7 @@ export function useTransactionConfirmation(onConfirmed: (receipt: Receipt) => vo
       confirmed.current(value);
     } else if (status === "failed") {
       active.current?.abort();
-      setPhase("error");
+      setPhase(value.jobId ? "rejected" : "error");
     } else if (initial && !value.jobId && !value.hash && !value.txHash) {
       setPhase("unknown");
     } else if (status === "delayed") {
@@ -80,7 +85,7 @@ export function useTransactionConfirmation(onConfirmed: (receipt: Receipt) => vo
       const json = await response.json();
       if (controller.signal.aborted) return;
       if (!response.ok) {
-        setPhase(response.status >= 500 || response.status === 408 ? "unknown" : "error");
+        setPhase(response.status >= 500 || [408, 409].includes(response.status) ? "unknown" : "rejected");
         return;
       }
       accept(json.data ?? json, true);

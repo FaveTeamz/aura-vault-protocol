@@ -342,8 +342,10 @@ function VaultWithdrawal({
   }
 
   async function handleSubmit() {
+    const request = ++reviewRequest.current;
     try {
       const livePrice = await fetchLiveSharePrice(vaultStatsUrl);
+      if (request !== reviewRequest.current) return;
       const latestEstimate = Number(tokensAtPrice(shares, livePrice));
       const reviewed = Number(reviewEstimate || estimatedTokens);
       const changePct = reviewed > 0 ? Math.abs(latestEstimate - reviewed) / reviewed * 100 : 100;
@@ -355,6 +357,7 @@ function VaultWithdrawal({
       }
       setQuoteError("");
     } catch (err) {
+      if (request !== reviewRequest.current) return;
       setQuoteError(resolveVaultError(err instanceof Error ? err.message : "Quote unavailable"));
       return;
     }
@@ -589,7 +592,7 @@ function VaultWithdrawal({
             </>
           )}
 
-          {(txStatus === "error" || txStatus === "unknown" || txStatus === "delayed") && (
+          {["error", "rejected", "unknown", "delayed"].includes(txStatus) && (
             <button type="button" onClick={onClose} className="rounded-lg border px-4 py-2">
               Close
             </button>
