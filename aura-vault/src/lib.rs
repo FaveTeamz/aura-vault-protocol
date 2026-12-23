@@ -33,6 +33,8 @@
 mod errors;
 mod fee;
 mod governance;
+mod keeper;
+pub use storage::KeeperRecord;
 mod interface;
 mod share_math;
 mod storage;
@@ -1772,6 +1774,10 @@ impl AuraVault {
     // -----------------------------------------------------------------------
     /// Inject underlying-token yield into the vault without minting new shares.
     ///
+    pub fn top_keepers(env: Env, limit: u32) -> soroban_sdk::Vec<KeeperRecord> {
+        keeper::top(&env, limit)
+    }
+
     /// Any keeper may call this to increase `total_deposited`, which raises the
     /// redemption value of all existing shares (auto-compounding). A performance
     /// fee is deducted from `yield_amount` before the net amount is credited.
