@@ -1772,12 +1772,13 @@ impl AuraVault {
         storage::get_withdrawal_entry(&env, entry_id)
     }
     // -----------------------------------------------------------------------
-    /// Inject underlying-token yield into the vault without minting new shares.
-    ///
+    /// Return up to 20 keepers ranked by harvested yield.
     pub fn top_keepers(env: Env, limit: u32) -> soroban_sdk::Vec<KeeperRecord> {
         keeper::top(&env, limit)
     }
 
+    /// Inject underlying-token yield into the vault without minting new shares.
+    ///
     /// Any keeper may call this to increase `total_deposited`, which raises the
     /// redemption value of all existing shares (auto-compounding). A performance
     /// fee is deducted from `yield_amount` before the net amount is credited.
