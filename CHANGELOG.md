@@ -191,6 +191,7 @@ Reviewers must verify the changelog entry as part of the PR review.
 - Share price charts include a dated range summary and an expandable price table that identifies missing samples (#1688).
 - **Deployment and reliability automation** — Kubernetes deployment guidance, testnet deployment, migration safety checks, network isolation, disaster-recovery replication, and chaos workflows.
 - **Kubernetes deployment guide** (`docs/KUBERNETES.md`) — full K8s manifests reference for namespaces, RBAC, network policies, HPA, PostgreSQL, Redis, monitoring stack, Sealed Secrets, and Ingress. Closes #397.
+- Restored the share conversion tooltip and stale price indicator (#1635).
 - **Monitoring & Alerting Runbook** (`docs/OPERATIONS_RUNBOOK.md`) — one runbook entry per Prometheus alert, incident commander checklist, escalation matrix, Loki log queries, and PIR template. Closes #398.
 - **FAQ document** (`docs/faq.md`) — 45 Q&A pairs covering getting started, deposits, withdrawals, yield & harvests, shares & pricing, fees, security, and technical topics. Closes #396.
 - **Versioning policy** (this section) — MAJOR/MINOR/PATCH criteria for contract, API, and frontend; PR merge requirements; git tagging convention. Closes #399.
