@@ -55,6 +55,9 @@ mod security_attacks;
 #[cfg(test)]
 mod event_test;
 #[cfg(test)]
+#[path = "event_snapshots/upgrade.rs"]
+mod event_upgrade;
+#[cfg(test)]
 mod harvest_cooldown_test;
 #[cfg(test)]
 pub mod invariants;
