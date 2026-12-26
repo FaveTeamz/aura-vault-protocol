@@ -45,6 +45,8 @@ pub use errors::VaultError;
 pub use storage::VaultState;
 
 #[cfg(test)]
+mod batch_test;
+#[cfg(test)]
 mod cei_fuzz_test;
 #[cfg(test)]
 mod circuit_breaker_test;
