@@ -206,6 +206,7 @@ Reviewers must verify the changelog entry as part of the PR review.
 - Mobile navigation now reserves space for device insets and wrapped labels so the final action stays reachable (#1689).
 
 ### Security
+- Patched cross-spawn and ws dependencies and retained audit summaries on scanner failure (#1558).
 - Updated the backend Stellar SDK and compression dependencies to address nightly audit findings.
 
 ---
