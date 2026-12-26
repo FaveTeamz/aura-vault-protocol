@@ -25,7 +25,7 @@ import {
   type Tier,
 } from "./auth.js";
 import { pingRedis, disconnectRedis, getRedis } from "./redis.js";
-import { getReadPool } from "./db.js";
+import { getReadPool, getPoolStats } from "./db.js";
 import { webhookRouter } from "./webhook.js";
 import { startWebhookRetryWorker, stopWebhookRetryWorker } from "./services/webhookService.js";
 import { emailRouter } from "./routes/emailRoutes.js";
@@ -329,6 +329,9 @@ app.get(["/api/health/ready", "/api/ready", "/api/health"], async (_req, res) =>
       redis: { state: getRedisCircuitBreakerState(), stats: getRedisCircuitBreakerStats() },
     },
     degradation: getDegradationStatus(),
+    db: {
+      pool: getPoolStats(),
+    },
   };
   res.status(healthy ? 200 : 503).json(body);
 });
