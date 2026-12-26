@@ -33,6 +33,8 @@
 mod errors;
 mod fee;
 mod governance;
+mod keeper;
+pub use storage::KeeperRecord;
 mod interface;
 mod share_math;
 mod storage;
@@ -1770,6 +1772,11 @@ impl AuraVault {
         storage::get_withdrawal_entry(&env, entry_id)
     }
     // -----------------------------------------------------------------------
+    /// Return up to 20 keepers ranked by harvested yield.
+    pub fn top_keepers(env: Env, limit: u32) -> soroban_sdk::Vec<KeeperRecord> {
+        keeper::top(&env, limit)
+    }
+
     /// Inject underlying-token yield into the vault without minting new shares.
     ///
     /// Any keeper may call this to increase `total_deposited`, which raises the
